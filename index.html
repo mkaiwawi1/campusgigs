@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Gig — Daystar University</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-text">Campus <em>Gigs</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#gigs">Browse Gigs</a>
+        <a href="#how">How It Works</a>
+        <a href="#post">Post a Gig</a>
+      </nav>
+      <a href="#post" class="btn btn-primary nav-cta">Get Started</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Daystar University · Student Skill Exchange</p>
+        <h1>Showcase your skill.<br />Swap it for another.</h1>
+        <p class="lead">
+          Campus Gig connects Daystar students who want to exchange soft and hard
+          skills — hairdressing for poster making, tutoring for photography, and more.
+        </p>
+        <div class="hero-actions">
+          <a href="#gigs" class="btn btn-primary">Browse Gigs</a>
+          <a href="#post" class="btn btn-outline">Post Your Skill</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>120+</strong><span>Students</span></li>
+          <li><strong>85+</strong><span>Skills Listed</span></li>
+          <li><strong>40+</strong><span>Exchanges Done</span></li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <div class="swap-demo">
+          <div class="swap-side">
+            <span class="swap-emoji">💇🏾‍♀️</span>
+            <p class="swap-skill">Hairdressing</p>
+            <p class="swap-owner">by Wanjiku K.</p>
+          </div>
+          <div class="swap-arrow">⇄</div>
+          <div class="swap-side">
+            <span class="swap-emoji">🎨</span>
+            <p class="swap-skill">Poster Making</p>
+            <p class="swap-owner">by Brian O.</p>
+          </div>
+        </div>
+        <p class="swap-note">Skill-for-skill. No cash needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gigs" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Browse Skills on Campus</h2>
+        <p>Filter by category to find the skill you need — and what you can offer in return.</p>
+      </div>
+
+      <div class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="beauty">Beauty</button>
+        <button class="chip" data-filter="creative">Creative</button>
+        <button class="chip" data-filter="tech">Tech</button>
+        <button class="chip" data-filter="academic">Academic</button>
+        <button class="chip" data-filter="soft">Soft Skills</button>
+      </div>
+
+      <div class="gig-grid">
+        <article class="gig-card" data-category="beauty">
+          <div class="gig-top">
+            <span class="gig-emoji">💇🏾‍♀️</span>
+            <span class="tag tag-beauty">Beauty</span>
+          </div>
+          <h3>Hairdressing &amp; Styling</h3>
+          <p>Box braids, twists, blowouts and event styling. On or off campus.</p>
+          <div class="gig-meta">
+            <span>Wanjiku K.</span>
+            <span class="badge">Wants: Poster Design</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="creative">
+          <div class="gig-top">
+            <span class="gig-emoji">🎨</span>
+            <span class="tag tag-creative">Creative</span>
+          </div>
+          <h3>Poster &amp; Flyer Making</h3>
+          <p>Event posters, club flyers and social media graphics using Canva or Photoshop.</p>
+          <div class="gig-meta">
+            <span>Brian O.</span>
+            <span class="badge">Wants: Hairdressing</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="creative">
+          <div class="gig-top">
+            <span class="gig-emoji">📸</span>
+            <span class="tag tag-creative">Creative</span>
+          </div>
+          <h3>Photography</h3>
+          <p>Graduation shoots, event coverage and portrait sessions around Athi River.</p>
+          <div class="gig-meta">
+            <span>Grace M.</span>
+            <span class="badge">Wants: Tutoring</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="tech">
+          <div class="gig-top">
+            <span class="gig-emoji">💻</span>
+            <span class="tag tag-tech">Tech</span>
+          </div>
+          <h3>Web &amp; App Basics</h3>
+          <p>HTML, CSS and simple websites for your club, CV or small business.</p>
+          <div class="gig-meta">
+            <span>Dennis M.</span>
+            <span class="badge">Wants: Video Editing</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="academic">
+          <div class="gig-top">
+            <span class="gig-emoji">📚</span>
+            <span class="tag tag-academic">Academic</span>
+          </div>
+          <h3>Academic Tutoring</h3>
+          <p>Maths, English and unit support — one-on-one or small group sessions.</p>
+          <div class="gig-meta">
+            <span>Faith N.</span>
+            <span class="badge">Wants: Photography</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="soft">
+          <div class="gig-top">
+            <span class="gig-emoji">🎤</span>
+            <span class="tag tag-soft">Soft Skill</span>
+          </div>
+          <h3>Public Speaking</h3>
+          <p>Presentation coaching, debate prep and confident delivery for assignments.</p>
+          <div class="gig-meta">
+            <span>Samuel K.</span>
+            <span class="badge">Wants: Web Design</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="beauty">
+          <div class="gig-top">
+            <span class="gig-emoji">💅🏾</span>
+            <span class="tag tag-beauty">Beauty</span>
+          </div>
+          <h3>Nail Art</h3>
+          <p>Gel, acrylic and simple nail art for events and everyday wear.</p>
+          <div class="gig-meta">
+            <span>Aisha M.</span>
+            <span class="badge">Wants: Poster Making</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+
+        <article class="gig-card" data-category="tech">
+          <div class="gig-top">
+            <span class="gig-emoji">🎬</span>
+            <span class="tag tag-tech">Tech</span>
+          </div>
+          <h3>Video Editing</h3>
+          <p>Reels, YouTube edits and event highlights with Premiere CapCut.</p>
+          <div class="gig-meta">
+            <span>Kevin W.</span>
+            <span class="badge">Wants: Tutoring</span>
+          </div>
+          <a href="#post" class="gig-link">Request Exchange →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>How Campus Gig Works</h2>
+        <p>Three simple steps to trade what you know for what you need.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>List Your Skill</h3>
+          <p>Post what you can do — hairdressing, poster making, tutoring, and more.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Find a Match</h3>
+          <p>Browse gigs and message students whose skill you want to learn or receive.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Exchange Skills</h3>
+          <p>Agree on a time on campus and swap skills. Both sides grow — no cash needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="post" class="section">
+    <div class="container post-wrap">
+      <div class="post-copy">
+        <h2>Post a Gig</h2>
+        <p>
+          Share a skill you can offer and tell the campus what you'd like in return.
+          Keep it clear so matches come quickly.
+        </p>
+        <ul class="post-tips">
+          <li>Be specific — “box braids” beats “hair”</li>
+          <li>Mention what skill you want in return</li>
+          <li>Use your Daystar email so people can reach you</li>
+        </ul>
+      </div>
+      <form class="post-form" action="#" method="post">
+        <label>
+          Your Name
+          <input type="text" name="name" placeholder="e.g. Wanjiku K." required />
+        </label>
+        <label>
+          Daystar Email
+          <input type="email" name="email" placeholder="you@daystar.ac.ke" required />
+        </label>
+        <label>
+          Skill You're Offering
+          <input type="text" name="skill" placeholder="e.g. Hairdressing" required />
+        </label>
+        <label>
+          Category
+          <select name="category" required>
+            <option value="">Select a category</option>
+            <option>Beauty</option>
+            <option>Creative</option>
+            <option>Tech</option>
+            <option>Academic</option>
+            <option>Soft Skills</option>
+          </select>
+        </label>
+        <label>
+          Skill You Want in Return
+          <input type="text" name="want" placeholder="e.g. Poster Making" required />
+        </label>
+        <label>
+          Short Description
+          <textarea name="description" rows="3" placeholder="What can you offer, and when are you free?"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Post My Gig</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-mark">CG</span>
+          <span class="logo-text">Campus <em>Gig</em></span>
+        </a>
+        <p class="footer-tag">A student-led skill exchange for Daystar University.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#gigs">Browse Gigs</a>
+        <a href="#how">How It Works</a>
+        <a href="#post">Post a Gig</a>
+      </div>
+      <p class="footer-copy">© 2026 Campus Gig · Daystar University</p>
+    </div>
+  </footer>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const gigGrid = document.querySelector('.gig-grid');
+    const form = document.querySelector('.post-form');
+    const categoryMap = {
+      Beauty: 'beauty',
+      Creative: 'creative',
+      Tech: 'tech',
+      Academic: 'academic',
+      'Soft Skills': 'soft',
+    };
+
+    function applyFilter() {
+      const active = document.querySelector('.chip.active');
+      const filter = active ? active.dataset.filter : 'all';
+      document.querySelectorAll('.gig-card').forEach((card) => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        applyFilter();
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function renderGig(gig) {
+      const cat = categoryMap[gig.category] || 'soft';
+      const tagClass = `tag-${cat}`;
+      const card = document.createElement('article');
+      card.className = 'gig-card';
+      card.dataset.category = cat;
+      card.innerHTML = `
+        <div class="gig-top">
+          <span class="gig-emoji">✨</span>
+          <span class="tag ${tagClass}">${escapeHtml(gig.category)}</span>
+        </div>
+        <h3>${escapeHtml(gig.skill)}</h3>
+        <p>${escapeHtml(gig.description || 'No description provided.')}</p>
+        <div class="gig-meta">
+          <span>${escapeHtml(gig.name)}</span>
+          <span class="badge">Wants: ${escapeHtml(gig.want)}</span>
+        </div>
+        <a href="mailto:${escapeHtml(gig.email)}" class="gig-link">Request Exchange →</a>
+      `;
+      gigGrid.prepend(card);
+    }
+
+    async function loadGigs() {
+      try {
+        const res = await fetch('/api/gigs');
+        const data = await res.json();
+        (data.gigs || []).forEach(renderGig);
+        applyFilter();
+      } catch (err) {
+        console.error('Failed to load gigs:', err);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(form).entries());
+      try {
+        const res = await fetch('/api/gigs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to post gig');
+        renderGig(data.gig);
+        applyFilter();
+        form.reset();
+        alert('Your gig has been posted!');
+        document.getElementById('gigs').scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    loadGigs();
+  </script>
+</body>
+</html>
