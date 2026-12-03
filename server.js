@@ -15,6 +15,7 @@ db.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     email TEXT NOT NULL,
+    phone TEXT NOT NULL DEFAULT '',
     skill TEXT NOT NULL,
     category TEXT NOT NULL,
     want TEXT NOT NULL,
@@ -22,6 +23,14 @@ db.exec(`
     created_at TEXT DEFAULT (datetime('now'))
   )
 `);
+
+const hasPhone = db
+  .prepare("PRAGMA table_info(gigs)")
+  .all()
+  .some((col) => col.name === "phone");
+if (!hasPhone) {
+  db.exec("ALTER TABLE gigs ADD COLUMN phone TEXT NOT NULL DEFAULT ''");
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -118,22 +127,24 @@ const server = http.createServer(async (req, res) => {
     try {
       const raw = await readBody(req);
       const body = JSON.parse(raw || "{}");
-      const { name, email, skill, category, want, description } = body;
+      const { name, email, skill, category, want, description, phone } = body;
+      const phoneDigits = String(phone || "").replace(/\D/g, "");
 
-      if (!name || !email || !skill || !category || !want) {
+      if (!name || !email || !skill || !category || !want || !phoneDigits) {
         return sendJSON(req, res, 400, {
-          error: "name, email, skill, category and want are required",
+          error: "name, email, phone, skill, category and want are required",
         });
       }
 
       const result = db
         .prepare(
-          `INSERT INTO gigs (name, email, skill, category, want, description)
-           VALUES (?, ?, ?, ?, ?, ?)`
+          `INSERT INTO gigs (name, email, phone, skill, category, want, description)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`
         )
         .run(
           String(name).trim(),
           String(email).trim(),
+          phoneDigits,
           String(skill).trim(),
           String(category).trim(),
           String(want).trim(),

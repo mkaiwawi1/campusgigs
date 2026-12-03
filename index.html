@@ -87,7 +87,7 @@
             <span>Wanjiku K.</span>
             <span class="badge">Wants: Poster Design</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Hairdressing &amp; Styling" data-owner="Wanjiku K." data-phone="254700000001">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="creative">
@@ -101,7 +101,7 @@
             <span>Brian O.</span>
             <span class="badge">Wants: Hairdressing</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Poster &amp; Flyer Making" data-owner="Brian O." data-phone="254700000002">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="creative">
@@ -115,7 +115,7 @@
             <span>Grace M.</span>
             <span class="badge">Wants: Tutoring</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Photography" data-owner="Grace M." data-phone="254700000003">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="tech">
@@ -129,7 +129,7 @@
             <span>Dennis M.</span>
             <span class="badge">Wants: Video Editing</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Web &amp; App Basics" data-owner="Dennis M." data-phone="254700000004">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="academic">
@@ -143,7 +143,7 @@
             <span>Faith N.</span>
             <span class="badge">Wants: Photography</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Academic Tutoring" data-owner="Faith N." data-phone="254700000005">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="soft">
@@ -157,7 +157,7 @@
             <span>Samuel K.</span>
             <span class="badge">Wants: Web Design</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Public Speaking" data-owner="Samuel K." data-phone="254700000006">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="beauty">
@@ -171,7 +171,7 @@
             <span>Aisha M.</span>
             <span class="badge">Wants: Poster Making</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Nail Art" data-owner="Aisha M." data-phone="254700000007">Request Exchange →</button>
         </article>
 
         <article class="gig-card" data-category="tech">
@@ -185,7 +185,7 @@
             <span>Kevin W.</span>
             <span class="badge">Wants: Tutoring</span>
           </div>
-          <a href="#post" class="gig-link">Request Exchange →</a>
+          <button type="button" class="gig-link btn-exchange" data-skill="Video Editing" data-owner="Kevin W." data-phone="254700000008">Request Exchange →</button>
         </article>
       </div>
     </div>
@@ -228,6 +228,7 @@
         <ul class="post-tips">
           <li>Be specific — “box braids” beats “hair”</li>
           <li>Mention what skill you want in return</li>
+          <li>Add your WhatsApp number so requesters can reach you</li>
           <li>Use your Daystar email so people can reach you</li>
         </ul>
       </div>
@@ -239,6 +240,10 @@
         <label>
           Daystar Email
           <input type="email" name="email" placeholder="you@daystar.ac.ke" required />
+        </label>
+        <label>
+          WhatsApp Number
+          <input type="tel" name="phone" placeholder="2547XXXXXXXX" required />
         </label>
         <label>
           Skill You're Offering
@@ -285,6 +290,26 @@
       <p class="footer-copy">© 2026 Campus Gig · Daystar University</p>
     </div>
   </footer>
+
+  <div class="modal-overlay" id="exchangeModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <h3 id="modalTitle">Request Exchange</h3>
+      <p class="modal-gig">
+        You're contacting <strong id="modalOwner"></strong> about
+        <strong id="modalSkill"></strong>. Tell them what you offer — it goes
+        straight to their WhatsApp.
+      </p>
+      <label>
+        What do you offer? (your skillset)
+        <textarea id="modalOffer" rows="3" placeholder="e.g. Poster design in Canva + basic video editing"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modalCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="modalSend">Send on WhatsApp</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const chips = document.querySelectorAll('.chip');
@@ -338,7 +363,11 @@
           <span>${escapeHtml(gig.name)}</span>
           <span class="badge">Wants: ${escapeHtml(gig.want)}</span>
         </div>
-        <a href="mailto:${escapeHtml(gig.email)}" class="gig-link">Request Exchange →</a>
+        ${
+          String(gig.phone || '').replace(/\D/g, '').length >= 7
+            ? `<button type="button" class="gig-link btn-exchange" data-skill="${escapeHtml(gig.skill)}" data-owner="${escapeHtml(gig.name)}" data-phone="${escapeHtml(String(gig.phone).replace(/\D/g, ''))}">Request Exchange →</button>`
+            : `<a href="mailto:${escapeHtml(gig.email)}" class="gig-link">Request Exchange →</a>`
+        }
       `;
       gigGrid.prepend(card);
     }
@@ -373,6 +402,64 @@
       } catch (err) {
         alert(err.message);
       }
+    });
+
+    const modal = document.getElementById('exchangeModal');
+    const modalOwner = document.getElementById('modalOwner');
+    const modalSkill = document.getElementById('modalSkill');
+    const modalOffer = document.getElementById('modalOffer');
+    let activeGig = null;
+
+    function openModal(btn) {
+      activeGig = {
+        owner: btn.dataset.owner,
+        skill: btn.dataset.skill,
+        phone: (btn.dataset.phone || '').replace(/\D/g, ''),
+      };
+      modalOwner.textContent = activeGig.owner;
+      modalSkill.textContent = activeGig.skill;
+      modalOffer.value = '';
+      modal.hidden = false;
+      modalOffer.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      activeGig = null;
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-exchange');
+      if (btn) openModal(btn);
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalCancel').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+
+    document.getElementById('modalSend').addEventListener('click', () => {
+      const offer = modalOffer.value.trim();
+      if (!offer) {
+        modalOffer.focus();
+        return;
+      }
+      if (!activeGig || activeGig.phone.length < 7) {
+        alert('This gig has no WhatsApp number on file.');
+        return;
+      }
+      const msg =
+        `Hi ${activeGig.owner}! I saw your "${activeGig.skill}" gig on Campus Gig. ` +
+        `I'd like to exchange skills — I offer: ${offer}`;
+      window.open(
+        `https://wa.me/${activeGig.phone}?text=${encodeURIComponent(msg)}`,
+        '_blank'
+      );
+      closeModal();
     });
 
     loadGigs();
